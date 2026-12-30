@@ -26,8 +26,34 @@ fp_data* forward_prop(neural_net* n, fp_data* input)
   for(ull i=0; i < n->inputs; i++)
     {
       //printf("%f\n", n->nodes[i].bias);
-      n->nodes[i].out = input->data[i];
+      for(ull j=n->inputs-1; j < n->hiddens; j++)
+      {
+          //take in input data
+          //and propagate through weights and add bias
+          // -- Basically 2 steps in 1, we take in the data and then push it through the weights and put it in the next nodes val
+        n->nodes[j].val = n->nodes[i].out[j] * input->data[i] + n->nodes[i].bias;
+      }
     }
+    
+    for(ull i=n->inputs-1; i < n->inputs+n->hiddens; i++)
+    {
+      for(ull j=n->inputs+n->hiddens-1; j < n->hiddens+n->outputs; j++)
+      {
+        n->nodes[j].val = n->nodes[i].out[j] * n->nodes[i].val + n->nodes[i].bias;
+      }
+    }
+    
+    fp_data* output = malloc(sizeof(fp_data));
+    output->data = malloc(sizeof(long long)*n->outputs);
+    ull index = 0;
+    
+    for(ull i=n->size-n->outputs-1; i < n->size; i++)
+    {
+        output->data[index] = n->nodes[i].val;
+        index++;
+    }
+    
+    return output;
 }
 
 int main()
