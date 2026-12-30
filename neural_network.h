@@ -40,12 +40,12 @@ void init_network(neural_net* n, ull ins, ull hids, ull outs)
       ull next_layer = 0; //Start at end of inputs and count until end of hiddens
       ull next_layer_size = n->inputs;
 
-      if(i >= n->inputs && i < n->hiddens)
+      if(i >= n->inputs && i < n->inputs+n->hiddens)
       {
         next_layer = n->inputs;
         next_layer_size = n->outputs;
       }
-      else if(i >= n->hiddens)
+      else if(i >= n->inputs+n->hiddens)
       {
         next_layer = n->hiddens;
         next_layer_size = 1;
