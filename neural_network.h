@@ -43,12 +43,12 @@ void init_network(neural_net* n, ull ins, ull hids, ull outs)
       if(i >= n->inputs && i < n->hiddens)
       {
         next_layer = n->inputs;
-        next_layer_size = n->hiddens;
+        next_layer_size = n->outputs;
       }
       else if(i >= n->hiddens)
       {
         next_layer = n->hiddens;
-        next_layer_size = n->outputs;
+        next_layer_size = 1;
       }
       fprintf(stderr, "allocating nodes[%d].out size of(%d)\n", i, next_layer_size);
       n->nodes[i].out = malloc(sizeof(double)*next_layer_size);
